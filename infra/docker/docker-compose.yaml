@@ -1,5 +1,6 @@
 services:
    patient-service:
+      build: ../../patient-service
       image: patient-service:latest
       environment:
          SPRING_DATASOURCE_URL: jdbc:postgresql://patient-service-db:5432/db
@@ -8,7 +9,7 @@ services:
          SPRING_JPA_HIBERNATE_DDL_AUTO: update
          SPRING_SQL_INIT_MODE: always
          BILLING_SERVICE_ADDRESS: ${BILLING_SERVICE_ADDRESS}
-         BILLING_SERVICE_PORT: ${BILLING_SERVICE_PORT}
+         BILLING_SERVICE_GRPC_PORT: ${BILLING_SERVICE_PORT}
          SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
       depends_on:
          - patient-service-db
@@ -16,6 +17,7 @@ services:
          - patient-management
 
    billing-service:
+      build: ../../billing-service
       image: billing-service:latest
       ports:
          - "4001:4001"
@@ -24,6 +26,7 @@ services:
          - patient-management
 
    analytics-service:
+      build: ../../analytics-service
       image: analytics-service:latest
       ports:
          - "4002:4002"
@@ -33,6 +36,7 @@ services:
          - patient-management
 
    auth-service:
+      build: ../../auth-service
       image: auth-service:latest
       environment:
          SPRING_DATASOURCE_URL: jdbc:postgresql://auth-service-db:5432/db
@@ -47,6 +51,7 @@ services:
          - patient-management
 
    api-gateway:
+      build: ../../api-gateway
       image: api-gateway:latest
       env_file:
          - .env.production
