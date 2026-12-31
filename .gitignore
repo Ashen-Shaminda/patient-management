@@ -35,3 +35,6 @@ build/
 .env
 .idea/
 .DS_Store
+cdk.out/
+.env.*
+!.env.example
